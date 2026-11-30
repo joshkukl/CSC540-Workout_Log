@@ -71,13 +71,12 @@ ini_set('display_errors', 0); // set to 1 to display errors, 0 to hide them
       $result = $db_connection->query(
         "SELECT 
             u.user_id,
-            c.first_name,
-            c.last_name,
-            c.email,
+            u.first_name,
+            u.last_name,
+            u.email,
             cr.username,
             r.role_type
         FROM Users u
-        INNER JOIN Contacts c ON u.contact_id = c.contact_id
         INNER JOIN Credentials cr ON u.user_id = cr.user_id
         INNER JOIN Roles r ON u.role_id = r.role_id
         ORDER BY u.user_id ASC");

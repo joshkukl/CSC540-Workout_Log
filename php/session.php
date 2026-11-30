@@ -18,12 +18,11 @@
     "SELECT 
         u.user_id,
         u.role_id,
-        c.first_name,
+        u.first_name,
         cr.username,
         r.role_type,
         u.is_suspended
     FROM Users u
-    INNER JOIN Contacts c ON u.contact_id = c.contact_id
     INNER JOIN Credentials cr ON u.user_id = cr.user_id
     INNER JOIN Roles r ON u.role_id = r.role_id
     WHERE cr.username = ?");
