@@ -77,24 +77,6 @@ $create_roles = $db_connection->prepare(
 $create_roles->execute();
 $create_roles->close();
 
-/* Contacts */
-$create_contacts = $db_connection->prepare(
-	"CREATE OR REPLACE TABLE Contacts(
-        contact_id int NOT NULL AUTO_INCREMENT,
-        last_name varchar(255) NOT NULL,
-        first_name varchar(255) NOT NULL,
-        email varchar(255) NOT NULL,
-        phone varchar(255) NOT NULL,
-        street_1 varchar(255),
-        street_2 varchar(255),
-        city varchar(255),
-        state_code varchar(255),
-        post_code int(5),
-        updated timestamp,
-        PRIMARY KEY(contact_id));");
-$create_contacts->execute();
-$create_contacts->close();
-
 /* Below Are Tables That Have Foreign Keys */
 /* ------------------------------------------ */
 
@@ -103,12 +85,13 @@ $create_users = $db_connection->prepare(
 	"CREATE OR REPLACE TABLE Users(
         user_id int NOT NULL AUTO_INCREMENT,
         role_id int NOT NULL,
-        contact_id int NOT NULL,
+        first_name varchar(255) NOT NULL,
+        last_name varchar(255) NOT NULL,
+        email varchar(255) NOT NULL,
 	    creation_date timestamp,
         is_suspended tinyint(1) NOT NULL DEFAULT 0,
 	    PRIMARY KEY(user_id),
-        FOREIGN KEY(role_id) REFERENCES Roles(role_id),
-        FOREIGN KEY(contact_id) REFERENCES Contacts(contact_id));");
+        FOREIGN KEY(role_id) REFERENCES Roles(role_id));");
 $create_users->execute();
 $create_users->close();
 
@@ -253,72 +236,32 @@ $insert_role->execute();
 
 $insert_role->close();
 
-/* Contacts */
-$insert_contacts = $db_connection->prepare(
-	"INSERT INTO Contacts
-		(contact_id, last_name, first_name, email, phone, street_1, street_2, city, state_code, post_code, updated) VALUES(?,?,?,?,?,?,?,?,?,?,?);");
-$insert_contacts->bind_param("issssssssis", $contact_id, $last_name, $first_name, $email, $phone, $street_1, $street_2, $city, $state_code, $post_code, $updated);
-$contact_id = 1;
-$last_name = "Doe";
-$first_name = "John";
-$email = "johndoe@example.com";
-$phone = "123-456-7890";
-$street_1 = "123 Main St";
-$street_2 = "";
-$city = "Anytown";
-$state_code = "CA";
-$post_code = 12345;
-$updated = date("Y-m-d H:i:s");
-$insert_contacts->execute();
-
-$contact_id = 2;
-$last_name = "Smith";
-$first_name = "Jane";
-$email = "janesmith@example.com";
-$phone = "987-654-3210";
-$street_1 = "456 Elm St";
-$street_2 = "Apt 2";
-$city = "Othertown";
-$state_code = "NY";
-$post_code = 54321;
-$updated = date("Y-m-d H:i:s");
-$insert_contacts->execute();
-
-$contact_id = 3;
-$last_name = "Brown";
-$first_name = "Charlie";
-$email = "charliebrown@example.com";
-$phone = "555-555-5555";
-$street_1 = "789 Oak St";
-$street_2 = "";
-$city = "Sometown";
-$state_code = "TX";
-$post_code = 67890;
-$updated = date("Y-m-d H:i:s");
-$insert_contacts->execute();
-
-$insert_contacts->close();
-
 /* Users */
 $insert_users = $db_connection->prepare(
 	"INSERT INTO Users
-		(user_id, role_id, contact_id, creation_date) VALUES(?,?,?,?);");
-$insert_users->bind_param("iiis", $user_id, $role_id, $contact_id, $creation_date);
+		(user_id, role_id, first_name, last_name, email, creation_date) VALUES(?,?,?,?,?,?);");
+$insert_users->bind_param("iissss", $user_id, $role_id, $first_name, $last_name, $email, $creation_date);
 $user_id = 1;
 $role_id = 1;
-$contact_id = 1;
+$first_name = "John";
+$last_name = "Doe";
+$email = "johndoe@example.com";
 $creation_date = date("Y-m-d H:i:s");
 $insert_users->execute();
 
 $user_id = 2;
 $role_id = 2;
-$contact_id = 2;
+$first_name = "Jane";
+$last_name = "Smith";
+$email = "janesmith@example.com";
 $creation_date = date("Y-m-d H:i:s");
 $insert_users->execute();
 
 $user_id = 3;
 $role_id = 3;
-$contact_id = 3;
+$first_name = "Charlie";
+$last_name = "Brown";
+$email = "charliebrown@example.com";
 $creation_date = date("Y-m-d H:i:s");
 $insert_users->execute();
 

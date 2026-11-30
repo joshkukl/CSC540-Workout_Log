@@ -42,18 +42,15 @@ if (!filter_var($new_email, FILTER_VALIDATE_EMAIL)) {
   form_error("Please enter a valid email address.");
 }
 
-// Update this user's row in the Contacts table
-$update_contact = $db_connection->prepare(
-  "UPDATE Contacts c
-  INNER JOIN Users u ON c.contact_id = u.contact_id
-  SET c.first_name = ?, c.last_name = ?, c.email = ?, c.updated = NOW()
-  WHERE u.user_id = ?");
-$update_contact->bind_param("sssi", $new_first, $new_last, $new_email, $user_id);
+// Update this user's row in the Users table
+$update_user = $db_connection->prepare(
+  "UPDATE Users SET first_name = ?, last_name = ?, email = ? WHERE user_id = ?");
+$update_user->bind_param("sssi", $new_first, $new_last, $new_email, $user_id);
 
-if (!$update_contact->execute()) {
+if (!$update_user->execute()) {
   form_error("Something went wrong saving your profile. Please try again.");
 }
-$update_contact->close();
+$update_user->close();
 $db_connection->close();
 
 $_SESSION['success'] = "Your profile has been updated.";

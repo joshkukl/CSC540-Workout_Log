@@ -60,24 +60,11 @@ if ($check_user->num_rows > 0) {
 }
 $check_user->close();
 
-// Insert into Contacts table (phone and address are not collected)
-$phone = "";
-$insert_contact = $db_connection->prepare(
-    "INSERT INTO Contacts (first_name, last_name, email, phone, updated) VALUES (?, ?, ?, ?, NOW())");
-$insert_contact->bind_param("ssss", $first_name, $last_name, $email, $phone);
-
-if (!$insert_contact->execute()) {
-    form_error("Something went wrong creating your account. Please try again.");
-}
-// Get the contact_id of the newly inserted contact
-$contact_id = $insert_contact->insert_id;
-$insert_contact->close();
-
 // Insert into Users table with default role_id = 2 (user)
 $role_id = 2; // Default role_id for regular users
 $insert_user = $db_connection->prepare(
-    "INSERT INTO Users (contact_id, role_id, creation_date) VALUES (?, ?, NOW())");
-$insert_user->bind_param("ii", $contact_id, $role_id);
+    "INSERT INTO Users (role_id, first_name, last_name, email, creation_date) VALUES (?, ?, ?, ?, NOW())");
+$insert_user->bind_param("isss", $role_id, $first_name, $last_name, $email);
 
 if (!$insert_user->execute()) {
     form_error("Something went wrong creating your account. Please try again.");

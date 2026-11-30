@@ -22,15 +22,12 @@ ini_set('display_errors', 0); // set to 1 to display errors, 0 to hide them
   $page_title = "Account Settings";
 
   /* Current name and email for the form */
-  $select_contact = $db_connection->prepare(
-    "SELECT c.first_name, c.last_name, c.email
-    FROM Contacts c
-    INNER JOIN Users u ON c.contact_id = u.contact_id
-    WHERE u.user_id = ?");
-  $select_contact->bind_param("i", $user_id);
-  $select_contact->execute();
-  $contact = $select_contact->get_result()->fetch_assoc();
-  $select_contact->close();
+  $select_profile = $db_connection->prepare(
+    "SELECT first_name, last_name, email FROM Users WHERE user_id = ?");
+  $select_profile->bind_param("i", $user_id);
+  $select_profile->execute();
+  $profile = $select_profile->get_result()->fetch_assoc();
+  $select_profile->close();
 
   /* Values typed before an error, so the user doesn't have to retype them */
   $old_input = isset($_SESSION['old_input']) ? $_SESSION['old_input'] : array();
@@ -69,16 +66,16 @@ ini_set('display_errors', 0); // set to 1 to display errors, 0 to hide them
               <div class="row g-2 mb-3">
                 <div class="col">
                   <label for="first_name" class="form-label">First Name</label>
-                  <input type="text" class="form-control" id="first_name" name="first_name" value="<?php echo old_value('first_name', $contact['first_name']); ?>" maxlength="255" autocomplete="given-name" required>
+                  <input type="text" class="form-control" id="first_name" name="first_name" value="<?php echo old_value('first_name', $profile['first_name']); ?>" maxlength="255" autocomplete="given-name" required>
                 </div>
                 <div class="col">
                   <label for="last_name" class="form-label">Last Name</label>
-                  <input type="text" class="form-control" id="last_name" name="last_name" value="<?php echo old_value('last_name', $contact['last_name']); ?>" maxlength="255" autocomplete="family-name" required>
+                  <input type="text" class="form-control" id="last_name" name="last_name" value="<?php echo old_value('last_name', $profile['last_name']); ?>" maxlength="255" autocomplete="family-name" required>
                 </div>
               </div>
               <div class="mb-3">
                 <label for="email" class="form-label">Email</label>
-                <input type="email" class="form-control" id="email" name="email" value="<?php echo old_value('email', $contact['email']); ?>" maxlength="255" autocomplete="email" required>
+                <input type="email" class="form-control" id="email" name="email" value="<?php echo old_value('email', $profile['email']); ?>" maxlength="255" autocomplete="email" required>
               </div>
               <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Save Changes</button>
             </form>
