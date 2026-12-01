@@ -1,6 +1,6 @@
 # CSC540 Workout Log
 
-A web app for logging workouts and tracking training history, built for CSC 540. Users log in, land on a personal dashboard, and (once those pages are built) can record workouts and look back through past sessions.
+A web app for logging workouts and tracking training history, built for CSC 540. Users log in, land on a personal dashboard, record workouts (strength and cardio), and look back through their history and progress charts. Admins manage accounts and the shared lists of exercises and equipment.
 
 It runs on a local XAMPP stack: PHP, MariaDB, and Apache, with Bootstrap 5.3 for the front end and Chart.js for the history charts.
 
@@ -9,11 +9,13 @@ It runs on a local XAMPP stack: PHP, MariaDB, and Apache, with Bootstrap 5.3 for
 | Feature | Status |
 |---|---|
 | Login, logout, and account roles (admin, user, guest) | Done |
-| User dashboard | Done (layout and placeholders) |
+| User dashboard (this week's workouts, total time, day streak, recent workouts) | Done |
 | Log a workout (create with your own name and bodyweight, add sets, start from a past workout) | Done |
 | Workout history (charts of your training, then every workout newest first) | Done |
-| Weekly stats on the dashboard | Waiting on workout tables |
 | Edit workouts: edit or delete a set, delete a workout, remove an exercise from a workout, add and delete your own exercises | Done |
+| Your own machines, with the equipment recorded on each set | Done |
+| Account settings (name, email, password) and deactivate account | Done |
+| Admin: suspend and reactivate accounts, manage built-in exercises and equipment | Done |
 | Forgot password | Not started (form points to a page that doesn't exist yet) |
 
 ## Setup
@@ -36,13 +38,13 @@ It runs on a local XAMPP stack: PHP, MariaDB, and Apache, with Bootstrap 5.3 for
    **Running it again deletes every table in `login_db` and starts over**, so only run it for a fresh install.
 5. **Open the app** at http://localhost/CSC540-Workout_Log/
 
-If your MySQL root user has a password, set it in both `php/config.php` and `php/start.php`.
+If your MySQL root user has a password, copy `php/config.local.example.php` to `php/config.local.php` and set it there. That file isn't committed, and both the app and `start.php` read it.
 
 ## Test Accounts
 
 | Username | Password | Role | Lands on |
 |---|---|---|---|
-| `johndoe` | `SCSU2024` | Administrator | `/admin` (list of all users) |
+| `johndoe` | `SCSU2024` | Administrator | `/admin` (manage accounts) |
 | `janesmith` | `SCSU2025` | User | `/user` (workout dashboard) |
 | `charliebrown` | `SCSU2026` | Guest | `/guest` |
 
@@ -57,7 +59,8 @@ CSC540-Workout_Log/
 ├── forgot_pass.php      Account recovery form (not working yet)
 ├── failed.html          Shown when a session is missing, then redirects to login
 ├── template.php         Blank starting point for new pages
-├── admin/               Administrator dashboard
+├── settings.php         Account settings for every role
+├── admin/               Administrator pages: accounts, exercises and equipment
 ├── user/                Workout dashboard for regular users
 ├── guest/               Guest landing page
 ├── include/             Shared page parts: head, nav bar, footer
@@ -82,7 +85,7 @@ If you rename the project folder, update `$directory` in `php/path.php` to match
 
 ## Configuration
 
-- **Database connection:** `php/config.php` (and `php/start.php` for the setup script)
+- **Database connection:** `php/config.local.php` (copy it from `php/config.local.example.php`)
 - **Project folder name:** `php/path.php`
 - **Timezone:** `php/config.php`, currently `America/New_York`
 - **Colours:** the variables at the top of `css/style.css`
